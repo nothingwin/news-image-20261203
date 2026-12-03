@@ -216,22 +216,29 @@ def scene_climate(dr, x, y, w, h):
 
 def scene_diplomacy(dr, x, y, w, h):
     dr.rectangle([x, y, x + w, y + h], fill=(238, 232, 214))
-    # China flag
-    dr.rectangle([x + 18, y + 18, x + 108, y + 66], fill=(222, 41, 16))
-    dr.polygon([(x + 30, y + 26), (x + 33, y + 34), (x + 41, y + 34), (x + 35, y + 39),
-                (x + 37, y + 47), (x + 30, y + 42), (x + 23, y + 47), (x + 25, y + 39),
-                (x + 19, y + 34), (x + 27, y + 34)], fill=GOLD_LT)
+    # China flag (shifted up to make room for a readable train)
+    dr.rectangle([x + 18, y + 12, x + 108, y + 60], fill=(222, 41, 16))
+    dr.polygon([(x + 30, y + 20), (x + 33, y + 28), (x + 41, y + 28), (x + 35, y + 33),
+                (x + 37, y + 41), (x + 30, y + 36), (x + 23, y + 41), (x + 25, y + 33),
+                (x + 19, y + 28), (x + 27, y + 28)], fill=GOLD_LT)
     # North Korea flag strip
-    dr.rectangle([x + 130, y + 30, x + w - 18, y + 66], fill=(255, 255, 255), outline=INK, width=1)
-    dr.rectangle([x + 130, y + 30, x + w - 18, y + 42], fill=(0, 66, 146))
-    dr.rectangle([x + 130, y + 54, x + w - 18, y + 66], fill=(0, 66, 146))
-    dr.ellipse([x + 152, y + 34, x + 184, y + 62], fill=RED)
-    dr.polygon([(x + 168, y + 38), (x + 170, y + 44), (x + 176, y + 44), (x + 171, y + 48),
-                (x + 173, y + 54), (x + 168, y + 50), (x + 163, y + 54), (x + 165, y + 48),
-                (x + 160, y + 44), (x + 166, y + 44)], fill=(255, 255, 255))
-    # train line
-    dr.line([(x + 10, y + h - 14), (x + w - 10, y + h - 14)], fill=INK, width=3)
-    dr.rectangle([x + w * 0.42, y + h - 30, x + w * 0.58, y + h - 14], fill=NAVY)
+    dr.rectangle([x + 130, y + 24, x + w - 18, y + 60], fill=(255, 255, 255), outline=INK, width=1)
+    dr.rectangle([x + 130, y + 24, x + w - 18, y + 36], fill=(0, 66, 146))
+    dr.rectangle([x + 130, y + 48, x + w - 18, y + 60], fill=(0, 66, 146))
+    dr.ellipse([x + 152, y + 28, x + 184, y + 56], fill=RED)
+    dr.polygon([(x + 168, y + 32), (x + 170, y + 38), (x + 176, y + 38), (x + 171, y + 42),
+                (x + 173, y + 48), (x + 168, y + 44), (x + 163, y + 48), (x + 165, y + 42),
+                (x + 160, y + 38), (x + 166, y + 38)], fill=(255, 255, 255))
+    # two-car train: engine + carriage, windows, wheels, rail
+    for cx0, cx1 in [(x + w * 0.28, x + w * 0.48), (x + w * 0.52, x + w * 0.72)]:
+        dr.rectangle([cx0, y + h - 34, cx1, y + h - 10], fill=NAVY)
+        dr.rectangle([cx0, y + h - 34, cx1, y + h - 30], fill=GOLD)
+        for wx in (cx0 + 5, cx0 + 17, cx0 + 29):
+            if wx + 8 <= cx1:
+                dr.rectangle([wx, y + h - 26, wx + 8, y + h - 18], fill=(240, 235, 220))
+    for wx in (x + w * 0.32, x + w * 0.44, x + w * 0.56, x + w * 0.68):
+        dr.ellipse([wx - 4, y + h - 10, wx + 4, y + h - 2], fill=INK)
+    dr.line([(x + 8, y + h - 4), (x + w - 8, y + h - 4)], fill=INK, width=3)
 
 
 def scene_riyadh(dr, x, y, w, h):
@@ -318,13 +325,15 @@ def scene_haiti(dr, x, y, w, h):
     dr.polygon([(x, y + h), (x + w * 0.30, y + h * 0.30), (x + w * 0.55, y + h)], fill=(90, 140, 90))
     dr.polygon([(x + w * 0.35, y + h), (x + w * 0.68, y + h * 0.18), (x + w, y + h)], fill=(60, 110, 70))
     dr.ellipse([x + w * 0.78, y + 8, x + w * 0.78 + 22, y + 30], fill=(250, 220, 120))
-    # shield
+    # shield (enlarged so the H reads at grid scale)
     sx, sy = x + w * 0.48, y + h * 0.52
-    dr.polygon([(sx - 18, sy - 14), (sx + 18, sy - 14), (sx + 18, sy + 6), (sx, sy + 22), (sx - 18, sy + 6)], fill=NAVY, outline=GOLD, width=2)
-    dr.text((sx - 5, sy - 8), "H", font=SANS_B(13), fill=(255, 255, 255))
-    # flag pole
-    dr.rectangle([x + w * 0.14, y + h * 0.42, x + w * 0.14 + 3, y + h * 0.86], fill=INK)
-    dr.polygon([(x + w * 0.14 + 3, y + h * 0.42), (x + w * 0.14 + 30, y + h * 0.48), (x + w * 0.14 + 3, y + h * 0.55)], fill=(0, 66, 146))
+    dr.polygon([(sx - 26, sy - 20), (sx + 26, sy - 20), (sx + 26, sy + 8), (sx, sy + 32), (sx - 26, sy + 8)], fill=NAVY, outline=GOLD, width=2)
+    dr.text((sx - 7, sy - 12), "H", font=SANS_B(20), fill=(255, 255, 255))
+    # Haiti bicolor flag (blue over red) on pole
+    dr.rectangle([x + w * 0.14, y + h * 0.38, x + w * 0.14 + 3, y + h * 0.86], fill=INK)
+    dr.rectangle([x + w * 0.14 + 3, y + h * 0.38, x + w * 0.14 + 36, y + h * 0.49], fill=(0, 66, 146))
+    dr.rectangle([x + w * 0.14 + 3, y + h * 0.49, x + w * 0.14 + 36, y + h * 0.60], fill=(222, 41, 16))
+    dr.rectangle([x + w * 0.14 + 3, y + h * 0.38, x + w * 0.14 + 36, y + h * 0.60], outline=INK, width=1)
 
 
 def scene_space(dr, x, y, w, h):
@@ -370,14 +379,20 @@ def scene_nepal(dr, x, y, w, h):
     dr.polygon([(x + w * 0.24, y + h * 0.62), (x + w * 0.55, y + h * 0.06), (x + w * 0.82, y + h * 0.62)], fill=(70, 80, 100))
     dr.polygon([(x + w * 0.28 - 12, y + h * 0.14 + 18), (x + w * 0.28, y + h * 0.14), (x + w * 0.28 + 12, y + h * 0.14 + 18), (x + w * 0.28 + 4, y + h * 0.14 + 14), (x + w * 0.28 - 4, y + h * 0.14 + 14)], fill=(255, 255, 255))
     dr.polygon([(x + w * 0.55 - 12, y + h * 0.06 + 16), (x + w * 0.55, y + h * 0.06), (x + w * 0.55 + 12, y + h * 0.06 + 16), (x + w * 0.55 + 4, y + h * 0.06 + 12), (x + w * 0.55 - 4, y + h * 0.06 + 12)], fill=(255, 255, 255))
-    # flood water + house
+    # flooded house: drawn first so the water overlaps its lower half;
+    # bigger body, door + window, crisp waterline across the front
+    hx = x + w * 0.10
+    dr.rectangle([hx, y + h * 0.40, hx + 52, y + h * 0.74], fill=(176, 120, 70))
+    dr.polygon([(hx - 4, y + h * 0.40), (hx + 26, y + h * 0.24), (hx + 56, y + h * 0.40)], fill=RED_DK)
+    dr.rectangle([hx + 21, y + h * 0.52, hx + 31, y + h * 0.74], fill=(90, 60, 40))
+    dr.rectangle([hx + 6, y + h * 0.46, hx + 14, y + h * 0.56], fill=(240, 235, 220), outline=INK, width=1)
+    # flood water
     dr.rectangle([x, y + h * 0.62, x + w, y + h], fill=SEA)
+    dr.line([(x, y + h * 0.62), (x + w, y + h * 0.62)], fill=(255, 255, 255), width=2)
     for wy in (0.70, 0.84):
         yy = y + h * wy
         for wx in range(0, int(w), 30):
             dr.arc([x + wx, yy, x + wx + 26, yy + 12], 180, 360, fill=(255, 255, 255), width=2)
-    dr.rectangle([x + w * 0.14, y + h * 0.44, x + w * 0.14 + 34, y + h * 0.64], fill=(176, 120, 70))
-    dr.polygon([(x + w * 0.14 - 4, y + h * 0.44), (x + w * 0.14 + 17, y + h * 0.32), (x + w * 0.14 + 38, y + h * 0.44)], fill=RED_DK)
 
 
 def scene_markets(dr, x, y, w, h):
@@ -391,7 +406,8 @@ def scene_markets(dr, x, y, w, h):
     # down arrow
     dr.line([(x + 12, y + 12), (x + w - 30, y + h - 22)], fill=RED_DK, width=4)
     dr.polygon([(x + w - 34, y + h - 30), (x + w - 8, y + h - 30), (x + w - 8, y + h - 8)], fill=RED_DK)
-    dr.text((x + 12, y + 6), "\u2212208", font=SANS_B(16), fill=RED_DK)
+    # -208 label moved to top-right clear space (was colliding with the number badge)
+    dr.text((x + 132, y + 2), "\u2212208", font=SANS_B(16), fill=RED_DK)
 
 
 SCENES = {1: scene_kyiv, 2: scene_boat, 3: scene_climate, 4: scene_diplomacy,
@@ -643,7 +659,7 @@ PINS = [
     (1, 30, 50, 0, -24), (2, -20, 15, 0, -14), (3, 6, 46, -18, 10),
     (4, 116, 40, 0, -14), (5, 47, 25, 26, -20), (6, -77, 39, -17, -9),
     (7, 56, 26, 24, 18), (8, 35, 32, -28, 4), (9, -72, 18.5, 0, 8),
-    (10, -30, 30, -14, -8), (11, 30, 13, -30, 16), (12, 84, 28, 0, -14),
+    (10, -30, 30, -14, -8), (11, 30, 13, 4, 0), (12, 84, 28, 0, -14),
     (13, -74, 41, 15, -11),
 ]
 for n, lon, lat, dx, dy in PINS:
