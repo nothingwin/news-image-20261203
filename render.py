@@ -414,7 +414,7 @@ def draw_scene(n, x, y, w, h):
 # ================= STORY DATA =================
 # (label, headline, body, why, source, badge)
 STORIES = {
-    1: ("UKRAINE \u00b7 WAR", "25 killed as Russian strikes hit Kyiv",
+    1: ("UKRAINE \u00b7 WAR", "25 killed as Russian strikes hit Ukraine",
         "Russian strikes on Wednesday killed 25 people across several cities. "
         "The German embassy and the National Opera in Kyiv were damaged, and a "
         "strike on a mall in Obolon on Thursday killed 4.",
@@ -519,10 +519,10 @@ for row in range(2):
         x = 16 + col * (GRID_W + GRID_GAP)
         y0 = GRID_Y + row * (GRID_H + 8)
         label, headline, body, why, source, bdg = STORIES[n]
-        draw_scene(n, x, y0, GRID_W, 34)
-        d.rectangle([x, y0, x + GRID_W - 1, y0 + 33], outline=INK, width=1)
-        num_badge(d, x + 13, y0 + 12, n, r=11)
-        y = y0 + 39
+        draw_scene(n, x, y0, GRID_W, 38)
+        d.rectangle([x, y0, x + GRID_W - 1, y0 + 37], outline=INK, width=1)
+        num_badge(d, x + 13, y0 + 14, n, r=11)
+        y = y0 + 43
         d.text((x, y), label, font=SANS_B(9), fill=RED)
         y += 11
         y = draw_wrapped(d, x, y, LSERIF_B(13), headline, GRID_W, INK, leading=13, max_lines=2)
@@ -640,10 +640,10 @@ for poly in CONTINENTS + ISLANDS:
     d.polygon([proj(lon, lat) for lon, lat in poly], fill=(226, 214, 178), outline=(150, 140, 115))
 
 PINS = [
-    (1, 30, 50, 0, -16), (2, -20, 15, 0, -14), (3, 6, 46, -18, 10),
-    (4, 116, 40, 0, -14), (5, 47, 25, 20, -14), (6, -77, 39, -17, -9),
-    (7, 56, 26, 18, 12), (8, 35, 32, -20, -4), (9, -72, 18.5, 0, 8),
-    (10, -30, 30, -14, -8), (11, 30, 13, -20, 10), (12, 84, 28, 0, -14),
+    (1, 30, 50, 0, -24), (2, -20, 15, 0, -14), (3, 6, 46, -18, 10),
+    (4, 116, 40, 0, -14), (5, 47, 25, 26, -20), (6, -77, 39, -17, -9),
+    (7, 56, 26, 24, 18), (8, 35, 32, -28, 4), (9, -72, 18.5, 0, 8),
+    (10, -30, 30, -14, -8), (11, 30, 13, -30, 16), (12, 84, 28, 0, -14),
     (13, -74, 41, 15, -11),
 ]
 for n, lon, lat, dx, dy in PINS:
@@ -685,17 +685,17 @@ ALSO = [
     "Major US tech firms \u2014 OpenAI, Anthropic, Google \u2014 backed the US call to upgrade digital security systems (AP)",
 ]
 af = SANS(10)
-COLS = [ALSO[0:6], ALSO[6:12], ALSO[12:17]]
+COLS = [ALSO[0:8], ALSO[8:13], ALSO[13:17]]
 for ci, col in enumerate(COLS):
     cx = 16 + ci * 332
     cy = ALSO_Y + 18
     for item in col:
-        cy = draw_wrapped(d, cx, cy, af, "\u2022  " + item, 320, INK, leading=11)
+        cy = draw_wrapped(d, cx, cy, af, "\u2022  " + item, 304, INK, leading=11)
         cy += 0
 
 # ================= FOOTER =================
-FY = 1002
-d.rectangle([16, FY, W - 17, H - 2], fill=RED)
+FY = 997
+d.rectangle([16, FY, W - 17, FY + 20], fill=RED)
 ff = fit_size(SANS_B, "NOT 3 DECEMBER, LEFT OUT: Kim Keon Hee sentence upheld 19 Nov \u00b7 "
                       "Fort Hood execution delayed 1 Dec \u00b7 UAE left the Sudan Quad 2 Dec \u00b7 "
                       "Bougainville vote in PNG 2 Dec", W - 48, 11, 9)
